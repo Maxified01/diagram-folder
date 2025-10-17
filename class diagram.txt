@@ -1,0 +1,45 @@
+┌─────────────────────┐       ┌─────────────────────┐
+│        User         │       │    SolarSystem      │
+├─────────────────────┤       ├─────────────────────┤
+│ - userId: string    │1      │ - systemId: string  │
+│ - name: string      │◄───⋆──│ - location: string  │
+│ - email: string     │       │ - capacity: float   │
+│ - phone: string     │       │ - status: enum      │
+│ - role: UserRole    │       │ - installDate: Date │
+├─────────────────────┤       ├─────────────────────┤
+│ + register(): void  │       │ + monitor(): Data   │
+│ + login(): boolean  │       │ + generateReport()  │
+│ + updateProfile()   │       │ + scheduleMaint()   │
+└─────────────────────┘       └─────────────────────┘
+          △                             │ 1
+          │ inheritance                 │
+          │                           ⋆ │
+┌─────────────────────┐       ┌─────────────────────┐
+│     Technician      │       │      Payment        │
+├─────────────────────┤       ├─────────────────────┤
+│ - techId: string    │       │ - paymentId: string │
+│ - specialization:   │1   1  │ - amount: decimal   │
+│ - rating: float     │◄─────►│ - status: enum      │
+│ - certification:    │       │ - method: enum      │
+│ - availability: bool│       │ - date: DateTime    │
+├─────────────────────┤       ├─────────────────────┤
+│ + acceptJob(): void │       │ + processPayment()  │
+│ + updateStatus()    │       │ + verifyPayment()   │
+│ + completeJob()     │       │ + refund(): void    │
+└─────────────────────┘       └─────────────────────┘
+          │ 1
+          │
+        ⋆ │
+┌─────────────────────┐
+│   ServiceRequest    │
+├─────────────────────┤
+│ - requestId: string │
+│ - type: RequestType │
+│ - priority: enum    │
+│ - status: enum      │
+│ - description: text │
+├─────────────────────┤
+│ + createRequest()   │
+│ + assignTech()      │
+│ + escalate(): void  │
+└─────────────────────┘
